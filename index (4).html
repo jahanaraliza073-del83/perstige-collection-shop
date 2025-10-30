@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSTIGE COLLECTION SHOP</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #fceabb, #ff9a9e, #a18cd1, #fbc2eb);
+}
+
+/* Welcome Screen */
+#welcome-screen {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: white; text-align:center; z-index:9999; opacity:1; transition:opacity 0.8s ease;
+}
+#welcome-screen h1 { font-size:36px; margin-bottom:20px; letter-spacing:2px; }
+#get-started-btn {
+    background-color:#4CAF50; color:white; padding:12px 24px; font-size:18px;
+    border:none; border-radius:10px; cursor:pointer; margin-top:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+.hand-animation { font-size:40px; margin-top:20px; animation:bounceUp 1s infinite; }
+@keyframes bounceUp { 0%,20%,50%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-15px);} 60%{transform:translateY(-8px);} }
+
+/* Main Shop */
+#main-shop { display:none; min-height:100vh; padding-top:20px; }
+
+header {
+    background: rgba(0,0,0,0.2); color:white; text-align:center;
+    padding:20px 10px; font-size:32px; font-weight:bold; letter-spacing:2px; backdrop-filter:blur(5px);
+}
+
+.products {
+    display:flex; justify-content:center; flex-wrap:wrap; margin:20px; gap:20px;
+}
+
+.product-card {
+    border-radius:12px; padding:16px; width:250px; text-align:center;
+    transition: transform 0.2s; box-shadow:0 6px 20px rgba(0,0,0,0.15);
+    position: relative; color:white; background: linear-gradient(135deg, #2193b0, #6dd5ed, #f7b733);
+}
+.product-card:hover{transform:translateY(-5px);}
+.product-card img{width:100%; border-radius:8px; margin-bottom:12px;}
+.product-card button{
+    background:#4CAF50;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;
+}
+.product-card button:hover{background:#45a049;}
+
+.description {
+    font-size:14px; text-align:left; margin-top:10px;
+    max-height:0; overflow:hidden; transition:max-height 0.4s ease; color:#fff;
+}
+.description.show { max-height:500px; }
+
+.toggle-desc {
+    font-size:13px; color:#ffd700; cursor:pointer; margin-top:5px; display:inline-block;
+}
+
+/* Bundle */
+.product-card.bundle {
+    background: linear-gradient(135deg, #ff4d4d, #ffeb3b, #4caf50, #9c27b0);
+    color:white; position:relative; margin-bottom:40px;
+}
+.bundle-badge {
+    position:absolute; bottom:10px; left:10px;
+    background-color:#ff0000; color:#fff; font-weight:bold; padding:6px 10px;
+    border-radius:6px; font-size:14px; animation:pulse 1s infinite;
+    pointer-events:none;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+
+/* Cart (smaller) */
+.cart {
+    position:fixed; top:20px; right:20px; background: rgba(255,255,255,0.95);
+    border-radius:12px; padding:12px; width:220px; max-height:500px;
+    display:flex; flex-direction:column; box-shadow:0 6px 15px rgba(0,0,0,0.25);
+    font-family:Arial, sans-serif; z-index:10; color:black;
+}
+.cart h3 {
+    text-align:center; border-bottom:1px solid #ddd; padding-bottom:6px; margin-top:0; font-size:18px;
+}
+.cart-items-wrapper{flex:1; overflow-y:auto; margin:8px 0; padding-right:2px;}
+.cart-item{display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:6px;}
+.remove-btn{background:#f44336;color:white;border:none;border-radius:5px;padding:3px 6px;font-size:11px;cursor:pointer;margin-left:3px;}
+.remove-btn:hover{background:#d32f2f;}
+.checkout-btn{background:#008CBA;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:14px;margin-top:6px;width:100%;}
+.checkout-btn:hover{background:#0077a3;}
+.customer-form{text-align:center;margin-top:6px;}
+.customer-form input{width:88%;padding:6px;margin:4px 0;border-radius:6px;border:1px solid #ccc;font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- Welcome -->
+<div id="welcome-screen">
+    <h1>Welcome to PERSTIGE COLLECTION SHOP</h1>
+    <button id="get-started-btn">Get Started</button>
+    <div class="hand-animation">☝️</div>
+</div>
+
+<!-- Main Shop -->
+<div id="main-shop">
+<header>PERSTIGE COLLECTION SHOP</header>
+
+<!-- Cart -->
+<div class="cart" id="cart">
+    <h3>Shopping Cart</h3>
+    <div class="cart-items-wrapper" id="cart-items-wrapper"><div id="cart-items">No items yet</div></div>
+    <p id="cart-total"></p>
+    <div class="customer-form">
+        <input type="text" id="customer-name" placeholder="Your Name">
+        <input type="text" id="customer-address" placeholder="Your Address">
+    </div>
+    <button class="checkout-btn" id="checkout-btn">Checkout via WhatsApp</button>
+</div>
+
+<!-- Products -->
+<div class="products">
+    <!-- Uniball Pen -->
+    <div class="product-card">
+        <h2>Uniball Pen</h2>
+        <img src="https://static-01.daraz.pk/p/d637e79bde00bb60c953c8f05a17df67.jpg" alt="Uniball Pen">
+        <p><strong>Price:</strong> 200 L.B.P</p>
+        <span class="toggle-desc" onclick="toggleDescription(this)">Show Description ▼</span>
+        <p class="description">
+            The ink is acid‑free, water‑resistant, fade‑resistant, and of archival quality. A translucent barrel helps you keep track of how much ink is left, while a lightly textured rubber grip provides extra comfort. Waterproof pens and inks exhibit little or no smearing or discoloration when exposed to water.
+        </p>
+        <button onclick="addToCart('Uniball Pen',200)">Add to Cart</button>
+    </div>
+
+    <!-- HB Pencil -->
+    <div class="product-card">
+        <h2>HB Pencil</h2>
+        <img src="https://i5.walmartimages.com/asr/c6f99b70-f401-4283-88a3-a1a029906479.230c03954907348c18e9dbb7dd1a0263.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="HB Pencil">
+        <p><strong>Price:</strong> 65 L.B.P</p>
+        <span class="toggle-desc" onclick="toggleDescription(this)">Show Description ▼</span>
+        <p class="description">harder and produce lighter marks</p>
+        <button onclick="addToCart('HB Pencil',65)">Add to Cart</button>
+    </div>
+
+    <!-- Bundle -->
+    <div class="product-card bundle">
+        <h2>Bundle: 2 Uniball Pens + 1 HB Pencil</h2>
+        <img src="https://static-01.daraz.pk/p/d637e79bde00bb60c953c8f05a17df67.jpg" style="width:120px; margin-bottom:10px;">
+        <img src="https://i5.walmartimages.com/asr/c6f99b70-f401-4283-88a3-a1a029906479.230c03954907348c18e9dbb7dd1a0263.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" style="width:80px;">
+        <p><strong>Price:</strong> 400 L.B.P</p>
+        <span class="toggle-desc" onclick="toggleDescription(this)">Show Description ▼</span>
+        <p class="description">
+            This bundle includes 2 Uniball Pens and 1 HB Pencil. Perfect for daily writing and sketching. Get high-quality ink pens that are water-resistant and a smooth HB pencil that produces lighter marks.
+        </p>
+        <button onclick="addToCart('Bundle: 2 Uniball Pens + 1 HB Pencil',400)">Add to Cart</button>
+        <div class="bundle-badge">LIMITED OFFER</div>
+    </div>
+</div>
+</div>
+
+<script>
+let cart=[];
+const myNumber="96171149449";
+
+// Get Started
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('get-started-btn').addEventListener('click',()=>{
+        const welcome=document.getElementById('welcome-screen');
+        const main=document.getElementById('main-shop');
+        welcome.style.opacity=0;
+        setTimeout(()=>{welcome.style.display='none'; main.style.display='block';},800);
+    });
+});
+
+function addToCart(name,price){ cart.push({name,price}); updateCart(); }
+function removeFromCart(i){ cart.splice(i,1); updateCart(); }
+function updateCart(){
+    const wrapper=document.getElementById('cart-items-wrapper');
+    const totalEl=document.getElementById('cart-total');
+    if(cart.length===0){ wrapper.innerHTML="No items yet"; totalEl.innerHTML=""; return; }
+    let html="", total=0;
+    cart.forEach((item,i)=>{
+        html+=`<div class="cart-item"><span>${i+1}. ${item.name} (${item.price} L.B.P)</span><button class="remove-btn" onclick="removeFromCart(${i})">Remove</button></div>`;
+        total+=item.price;
+    });
+    wrapper.innerHTML=html;
+    totalEl.innerHTML="<strong>Total: "+total+" L.B.P</strong>";
+}
+
+// Checkout
+document.getElementById('checkout-btn').addEventListener('click',()=>{
+    const name=document.getElementById('customer-name').value.trim();
+    const address=document.getElementById('customer-address').value.trim();
+    if(cart.length===0){ alert("Your cart is empty!"); return; }
+    if(!name || !address){ alert("Enter name & address!"); return; }
+    let msg=`Hi, my name is ${name}.\nAddress: ${address}\nI want to buy:\n`;
+    let total=0;
+    cart.forEach(item=>{ msg+=`- ${item.name} (${item.price} L.B.P)\n`; total+=item.price; });
+    msg+=`Total: ${total} L.B.P`;
+    window.open(`https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+
+// Toggle description
+function toggleDescription(el){
+    const desc=el.nextElementSibling;
+    desc.classList.toggle('show');
+    el.textContent=desc.classList.contains('show')?"Hide Description ▲":"Show Description ▼";
+}
+</script>
+
+</body>
+</html>
